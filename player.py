@@ -5,6 +5,8 @@ from shot import Shot
 
 class Player(CircleShape):
 
+    last_shot = 0
+
     def __init__(self, x, y):
         super().__init__(x, y, PLAYER_RADIUS)
         self.rotation = 0
@@ -42,8 +44,11 @@ class Player(CircleShape):
         if keys[pygame.K_s]:
             self.move(-dt)
         if keys[pygame.K_SPACE]:
-            print(self.position)
-            self.shoot()
+            if self.last_shot >= PLAYER_SHOT_COOLDOWN_SECONDS:
+                # print(self.position)
+                self.shoot()
+                self.last_shot = 0
+        self.last_shot += dt
 
     def shoot(self):
         # print("shot fired")
