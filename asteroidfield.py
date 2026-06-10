@@ -40,8 +40,11 @@ class AsteroidField(pygame.sprite.Sprite):
     def spawn(
         self, radius: float, position: pygame.Vector2, velocity: pygame.Vector2
     ) -> None:
+        if Asteroid.on_screen >= MAX_ASTEROIDS:
+            return
         asteroid = Asteroid(position.x, position.y, radius)
         asteroid.velocity = velocity
+        Asteroid.on_screen += 1
 
     def update(self, dt: float) -> None:
         self.spawn_timer += dt

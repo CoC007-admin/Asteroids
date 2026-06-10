@@ -6,6 +6,8 @@ import random
 
 class Asteroid(CircleShape):
 
+    on_screen = 0
+
     def __init__(self, x: float, y: float, radius: float) -> None:
         super().__init__(x, y, radius)
 
@@ -17,6 +19,7 @@ class Asteroid(CircleShape):
 
     def split(self):
         self.kill()
+        Asteroid.on_screen -= 1
         if self.radius <= ASTEROID_MIN_RADIUS:
             return
         log_event("asteroid_split")

@@ -35,6 +35,8 @@ def main():
         dt = clock.tick(60)/1000
         for item in updatable:
             item.update(dt)
+            if hasattr(item, 'wrap_position'):
+                item.wrap_position()
         for asteroid in asteroids:
             if asteroid.collides_with(p1):
                 log_event("player_hit")
